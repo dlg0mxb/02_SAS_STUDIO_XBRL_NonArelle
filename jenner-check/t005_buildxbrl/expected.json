@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-12T14:42:05.821298Z",
+  "_captured_run_id": "r_9d7365a582cc485aa4e709aed57832c7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.ARG_S360204_PARTA_VW created, with 2 rows and 23 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

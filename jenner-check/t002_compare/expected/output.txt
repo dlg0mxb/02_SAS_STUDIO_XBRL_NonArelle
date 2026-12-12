@@ -1,0 +1,72 @@
+                                                   The Jenner System             14:41 Saturday, December 12, 2026     1
+
+                                                 The COMPARE Procedure
+                         Comparison of WORK.SDW_S360204_PARTA_VW with WORK.ARG_S360204_PARTA_VW
+                                                     (Method=EXACT)
+
+                                                   Data Set Summary
+
+                      Dataset                             Created          Modified  NVar    NObs
+
+                      WORK.SDW_S360204_PARTA_VW  12DEC26:14:41:37  12DEC26:14:41:37     4       3
+                      WORK.ARG_S360204_PARTA_VW  12DEC26:14:41:37  12DEC26:14:41:37     4       3
+
+
+                                                   Variables Summary
+
+                                           Number of Variables in Common: 4.
+                                           Number of ID Variables: 2.
+
+
+                                                  Observation Summary
+
+                                Observation      Base  Compare  ID
+
+                                First Obs           1        1  C0010=GX001 C0080=UI001
+                                First Unequal       3        3  C0010=GX003 C0080=UI003
+                                Last  Unequal       3        3  C0010=GX003 C0080=UI003
+                                Last  Obs           3        3  C0010=GX003 C0080=UI003
+
+                          Number of Observations in Common: 3.
+                          Total Number of Observations Read from WORK.SDW_S360204_PARTA_VW: 3.
+                          Total Number of Observations Read from WORK.ARG_S360204_PARTA_VW: 3.
+
+                          Number of Observations with Some Compared Variables Unequal: 1.
+                          Number of Observations with All Compared Variables Equal: 2.
+
+
+                                               Values Comparison Summary
+
+                            Number of Variables Compared with All Observations Equal: 0.
+                            Number of Variables Compared with Some Observations Unequal: 2.
+                            Total Number of Values which Compare Unequal: 2.
+                            Maximum Difference: 0.1.
+
+
+                                       All Variables Compared have Unequal Values
+
+                                          Variable  Type  Len  Ndif   MaxDif
+
+                                          C0060     CHAR  100     1
+                                          C0140     NUM     8     1    0.100
+
+
+
+                                         Value Comparison Results for Variables
+
+                             ______________________________________________________________
+                                            ||  Base Value           Compare Value
+                              C0010  C0080  ||  C0060                 C0060
+                              _____  _____  ||  ___________________+  ___________________+
+                                            ||
+                              GX003  UI003  ||  ZS001                 ZS009
+                             ______________________________________________________________
+
+
+                             ______________________________________________________________
+                                            ||       Base    Compare
+                              C0010  C0080  ||      C0140      C0140      Diff.     % Diff
+                              _____  _____  ||  _________  _________  _________  _________
+                                            ||
+                              GX003  UI003  ||  -75000.10  -75000.00     0.1000  -0.000133
+                             ______________________________________________________________

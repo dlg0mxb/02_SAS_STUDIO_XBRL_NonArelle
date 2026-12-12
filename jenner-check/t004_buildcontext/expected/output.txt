@@ -1,0 +1,10 @@
+                                                   The Jenner System             14:41 Saturday, December 12, 2026     1
+
+                               Obs    CONTEXT_NAME        CONTEXT_DESC
+
+                                1     REPORT_NAME         S360204-IGT2 Derivatives GROUP
+                                2     ENTITY_NAME         DirectLine Group plc
+                                3     SDW_EXTRACTION      2017-03-01
+                                4     XBRL_EXTRACTION     2016-12-31
+                                5     TAXONOMY_VERSION    2.6.0
+

@@ -1,0 +1,177 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-ins for the two part-A views that 03_BuildXBRL and 04_BuildSDW produce */
+5          data SDW_S360204_PARTA_VW;
+6            length C0010 C0080 C0060 $100;
+7            input C0010 $ C0080 $ C0060 $ C0140;
+8            format C0140 12.2;
+9            datalines;
+13         ;
+14         run;
+
+NOTE: The data set WORK.SDW_S360204_PARTA_VW has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         data ARG_S360204_PARTA_VW;
+16           length C0010 C0080 C0060 $100;
+17           input C0010 $ C0080 $ C0060 $ C0140;
+18           format C0140 12.2;
+19           datalines;
+23         ;
+24         run;
+
+NOTE: The data set WORK.ARG_S360204_PARTA_VW has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         PROC SQL;
+27
+28         CREATE TABLE REC_SUM AS
+29
+30         	SELECT
+31         		'S360204_GROUP' AS QRT
+32         		, 'SDW' AS SYSTEM LENGTH = 4
+33         		, 'PART_A_CNT' AS QRT_PART
+34         		, COUNT(*) AS COUNT
+35         		, SUM(C0140) AS NOT_VALUE
+36         	FROM
+37         		SDW_S360204_PARTA_VW
+38
+39         UNION ALL
+40
+41         	SELECT
+42         		'S360204_GROUP' AS QRT
+43         		, 'XBRL' AS SYSTEM LENGTH = 4
+44         		, 'PART_A_CNT' AS QRT_PART
+45         		, COUNT(*) AS COUNT
+46         		, SUM(C0140) AS NOT_VALUE
+47         	FROM
+48         		ARG_S360204_PARTA_VW
+49
+50         UNION ALL
+51
+52
+53         	SELECT
+54         		'S360204_GROUP' AS QRT
+55         		, 'DIFF' AS SYSTEM LENGTH = 4
+56         		, 'PART_A_CNT' AS QRT_PART
+57         		, COUNT(A.C0060) - COUNT(B.C0060) AS COUNT
+58         		, SUM(A.C0140) - SUM(B.C0140) AS NOT_VALUE
+59         	FROM
+60         		SDW_S360204_PARTA_VW  A ,
+61         		ARG_S360204_PARTA_VW  B
+62         	WHERE
+63         		A.C0010=B.C0010
+64         		AND A.C0080 = B.C0080
+65
+66         ;
+67
+68
+69         QUIT;
+NOTE: Table WORK.REC_SUM created, with 3 rows and 5 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+70
+71
+72         PROC SORT DATA=REC_SUM;
+73         BY QRT  SYSTEM  ;
+74         RUN;
+NOTE: There were 3 observations read from the data set WORK.REC_SUM.
+NOTE: The data set WORK.REC_SUM has 3 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         PROC TRANSPOSE DATA=WORK.REC_SUM OUT=WORK.REC_SUM_CNT (DROP=_NAME_)  ;
+77
+78         /*Y - AXIS*/
+79         BY QRT SYSTEM   ;
+80
+81         /*PIVOT MONETARY COLUMN*/
+82         VAR COUNT ;
+83
+84         /*X - AXIS PIVOTAL COLUMN*/
+85         ID QRT_PART;
+86
+87         /* Remove the '.' to ''*/
+88         OPTIONS MISSING='';
+89
+90         RUN;
+NOTE: The data set WORK.REC_SUM_CNT has 3 observations and 3 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91
+92
+93         PROC TRANSPOSE DATA=WORK.REC_SUM OUT=WORK.REC_SUM_AMT (DROP=_NAME_ RENAME=PART_A_CNT=PART_A_NOT_VAL)   ;
+94
+95         /*Y - AXIS*/
+96         BY QRT SYSTEM   ;
+97
+98         /*PIVOT MONETARY COLUMN*/
+99         VAR NOT_VALUE ;
+100
+101        /*X - AXIS PIVOTAL COLUMN*/
+102        ID QRT_PART;
+103
+104        /* Remove the '.' to ''*/
+105        OPTIONS MISSING='';
+106
+107        RUN;
+NOTE: The data set WORK.REC_SUM_AMT has 3 observations and 3 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        DATA REC_SUM_FINAL;
+110        MERGE REC_SUM_CNT REC_SUM_AMT;
+111        BY SYSTEM;
+112        RUN;
+
+NOTE: There were 3 observations read from the data set WORK.REC_SUM_CNT.
+NOTE: There were 3 observations read from the data set WORK.REC_SUM_AMT.
+NOTE: The data set WORK.REC_SUM_FINAL has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+113
+114        PROC SORT DATA=REC_SUM_FINAL;
+115        BY DESCENDING  SYSTEM ;
+116        RUN;
+NOTE: There were 3 observations read from the data set WORK.REC_SUM_FINAL.
+NOTE: The data set WORK.REC_SUM_FINAL has 3 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        PROC PRINT DATA=REC_SUM_FINAL;
+119        FORMAT  PART_A_NOT_VAL COMMA21.2;
+120        RUN;
+
+NOTE: There were 3 observations read from the data set WORK.REC_SUM_FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

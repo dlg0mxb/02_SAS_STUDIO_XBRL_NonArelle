@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_buildsdw",
+  "source_file": "02_Annual/05_S3602_IGT2/S360204_04_BuildSDW.sas",
+  "source_blob_sha": "e0ed622665df1558db2bda6fbdc82ecb093fb6c8",
+  "source_commit": "Builds the SDW part-A view with the EIOPA code joins; the xls/xlsx imports are replaced by a 3-row sample and a small code table in autoexec.sas. Script is the unmodified original.",
+  "notes": "0b91d1087134d5bf8569a161b6ed52bcc61ddf58"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_compare",
+  "source_file": "02_Annual/05_S3602_IGT2/S360204_05_Compare_XBRLVsSDW.sas",
+  "source_blob_sha": "72a826c7530d8a6ff653344a6be8776fa0c27770",
+  "source_commit": "SORT + PROC COMPARE of the SDW and XBRL part-A views; both views are 3-row samples in autoexec.sas. Script is the unmodified original.",
+  "notes": "0b91d1087134d5bf8569a161b6ed52bcc61ddf58"
+}
