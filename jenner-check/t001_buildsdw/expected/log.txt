@@ -1,0 +1,119 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-in for the SDW extract and the EIOPA code table (the xlsx/xls imports in 01_Import) */
+5          data X_EIOPA_CD;
+6            length XBRL_CD EIOPA_CD EIOPA_CATEGORY $40 EFFECTIVE_TO_DATE $24 XBRL_VERSION $10;
+7            infile datalines dlm="|" dsd;
+8            input XBRL_CD $ EIOPA_CD $ EIOPA_CATEGORY $ EFFECTIVE_TO_DATE $ XBRL_VERSION $;
+9            datalines;
+15         ;
+16         run;
+
+NOTE: The data set WORK.X_EIOPA_CD has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         data SDW_S360204_PART_A;
+19           length C0010 C0020 C0030 C0050 C0060 C0080 C0100 C0130 C0170 C0180 C0160 C0200 C0210 C0220 C0230 C0240 $100;
+20           infile datalines dlm="|" dsd;
+21           input C0010 $ C0020 $ C0030 $ C0050 $ C0060 $ C0080 $ C0100 $ C0110 :yymmdd10. C0120 :yymmdd10. C0130 $ C0140 C0150 C0170 $ C0180 $;
+22           datalines;
+26         ;
+27         run;
+NOTE: Variable C0160 is uninitialized.
+NOTE: Variable C0200 is uninitialized.
+NOTE: Variable C0210 is uninitialized.
+NOTE: Variable C0220 is uninitialized.
+NOTE: Variable C0230 is uninitialized.
+NOTE: Variable C0240 is uninitialized.
+
+NOTE: The data set WORK.SDW_S360204_PART_A has 3 observations and 20 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         PROC SQL ;
+30
+31         OPTIONS MISSING='';
+32
+33         CREATE TABLE SDW_S360204_PARTA_VW AS
+34
+35         SELECT
+36         		C0010 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+37         		, C0030 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+38         		, C0080 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+39         		, C0060 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+40         		, C0050 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+41         		, C0140 FORMAT=12.2 INFORMAT=12.2 LABEL=''
+42         		, C0120 FORMAT=YYMMDD10. INFORMAT=YYMMDD10. LABEL = ''
+43
+44         		, ASST.XBRL_CD AS C0100_XBRL  INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+45         		, C0100 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+46
+47         		, C0150 FORMAT=12.2 INFORMAT=12.2 LABEL=''
+48         		, C0020 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+49         		, C0110 FORMAT=YYMMDD10. INFORMAT=YYMMDD10. LABEL = ''
+50
+51         		, CASE
+52         			WHEN C0130 = '' THEN ''
+53         			ELSE 's2c_CU:'||C0130
+54         		  END AS C0130_XBRL INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+55         		, C0130 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+56
+57         		, DRVTS.XBRL_CD AS C0170_XBRL  INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+58         		, C0170 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+59
+60         		, C0180 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+61
+62         		,  C0160 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+63         		,  C0200 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+64         		,  C0210 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+65         		,  C0220 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+66         		,  C0230 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+67         		,  C0240 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+68         FROM
+69         	SDW_S360204_PART_A
+70
+71         LEFT JOIN
+72         	X_EIOPA_CD ASST
+73         		ON
+74         			C0100 = TRIM(ASST.EIOPA_CD)
+75         			AND ASST.EFFECTIVE_TO_DATE = '31/12/9999  23:59:59'
+76         			AND ASST.EIOPA_CATEGORY = 'IGT_TRANS_TYPE_DRVTS'
+77
+78         LEFT JOIN
+79         	X_EIOPA_CD DRVTS
+80         		ON
+81         			TRIM(C0170) = TRIM(DRVTS.EIOPA_CD)
+82         			AND DRVTS.EFFECTIVE_TO_DATE = '31/12/9999  23:59:59'
+83         			AND DRVTS.EIOPA_CATEGORY = 'USE_OF_DRVTS'
+84         	;
+85
+86         QUIT;
+NOTE: Table WORK.SDW_S360204_PARTA_VW created, with 3 rows and 23 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.04 seconds
+      
+
+87
+88
+89         /*
+90         More columns will be expected during Q4-2021 run
+91
+92         	s2md_met_mi1166	AS C0160
+93         	s2md_met_si1331	AS C0200
+94         	s2md_met_si1333	AS C0210
+95         	s2md_met_si1334	AS C0220
+96         	s2md_met_ei1904	AS C0230
+97         	s2md_met_ei1905	AS C0240
+98         */
+99
+100

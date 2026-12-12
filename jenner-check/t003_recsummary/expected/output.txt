@@ -1,0 +1,10 @@
+                                                   The Jenner System             14:41 Saturday, December 12, 2026     1
+
+                                                              PART_
+                                                                A_
+                            Obs    QRT              SYSTEM     CNT            PART_A_NOT_VAL
+
+                             1     S360204_GROUP     XBRL       3               1,675,000.50
+                             2     S360204_GROUP     SDW        3               1,675,000.40
+                             3     S360204_GROUP     DIFF       0                      -0.10
+

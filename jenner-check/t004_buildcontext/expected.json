@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-12T14:42:05.808031Z",
+  "_captured_run_id": "r_159a46b17bcb4bbc8569b8a808fd9656",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table WORK.DATE_CONTEXT created, with 5 rows and 2 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

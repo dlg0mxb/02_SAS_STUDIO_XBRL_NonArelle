@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_buildxbrl",
+  "source_file": "02_Annual/05_S3602_IGT2/S360204_03_BuildXBRL.sas",
+  "source_blob_sha": "62a84d1b3a9e221d7f3684bf3d4105c3656cbd9a",
+  "source_commit": "Builds the XBRL part-A view by joining typed members, scenarios, contexts and metric tables; the xmlv2 library is replaced by small sample tables in autoexec.sas. Script is the unmodified original.",
+  "notes": "0b91d1087134d5bf8569a161b6ed52bcc61ddf58"
+}

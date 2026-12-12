@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-12T14:42:05.785201Z",
+  "_captured_run_id": "r_8576534b09d1426788915a97be47b2c1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE COMPARE used (Total process time):",
+    "NOTE: The data set WORK.SDW_S360204_PARTA_VW has 3 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

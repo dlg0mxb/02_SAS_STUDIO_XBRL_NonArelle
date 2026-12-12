@@ -1,0 +1,316 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-ins for the XBRL library tables (the xmlv2 import in 01_Import) and the EIOPA code table */
+5          libname XBRL "%sysfunc(pathname(work))";
+NOTE: Library XBRL assigned path=/tmp/work/r_9d7365a582cc485aa4e709aed57832c7/work/e0702e04-ab0e-46cb-a607-4e5e28e3ae09.
+6          data X_EIOPA_CD;
+7            length XBRL_CD EIOPA_CD EIOPA_CATEGORY $40 EFFECTIVE_TO_DATE $24 XBRL_VERSION $10;
+8            infile datalines dlm="|" dsd;
+9            input XBRL_CD $ EIOPA_CD $ EIOPA_CATEGORY $ EFFECTIVE_TO_DATE $ XBRL_VERSION $;
+10           datalines;
+15         ;
+16         run;
+
+NOTE: The data set WORK.X_EIOPA_CD has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         data XBRL.context;
+19           length context_id $20;
+20           input context_ORDINAL context_id $;
+21           datalines;
+24         ;
+25         run;
+
+NOTE: The data set XBRL.CONTEXT has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         data XBRL.scenario;
+27           input scenario_ORDINAL context_ORDINAL;
+28           datalines;
+31         ;
+32         run;
+
+NOTE: The data set XBRL.SCENARIO has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         data XBRL.typedMember;
+34           length typedMember_dimension $20 ID $100;
+35           input scenario_ORDINAL typedMember_dimension $ ID $;
+36           datalines;
+45         ;
+46         run;
+
+NOTE: The data set XBRL.TYPEDMEMBER has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         %macro mkchar(t, a, b);
+49         data XBRL.&t;
+50           length &t $100 &t._contextRef $20;
+51           &t="&a"; &t._contextRef="c1"; output;
+52           &t="&b"; &t._contextRef="c2"; output;
+53         run;
+54         %mend;
+55         %mkchar(si1380, IGT1, IGT1)
+
+NOTE: The data set XBRL.SI1380 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         %mkchar(si1381, SI1, SI2)
+
+NOTE: The data set XBRL.SI1381 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         %mkchar(ei1888, s2c_AM:x1, s2c_AM:x2)
+
+NOTE: The data set XBRL.EI1888 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58         %mkchar(ei1024, s2c_CU:EUR, s2c_CU:GBP)
+
+NOTE: The data set XBRL.EI1024 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         %mkchar(ei1811, s2c_UD:x1, s2c_UD:x2)
+
+NOTE: The data set XBRL.EI1811 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         %mkchar(si1332, ctrp-a, ctrp-b)
+
+NOTE: The data set XBRL.SI1332 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         data XBRL.di1048;
+63           length di1048_contextRef $20;
+64           di1048="15JAN2016"d; di1048_contextRef="c1"; output;
+65           di1048="01FEB2016"d; di1048_contextRef="c2"; output;
+66           format di1048 yymmdd10.;
+67         run;
+
+NOTE: The data set XBRL.DI1048 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68         data XBRL.di1041;
+69           length di1041_contextRef $20;
+70           di1041="31DEC2016"d; di1041_contextRef="c1"; output;
+71           di1041="01FEB2017"d; di1041_contextRef="c2"; output;
+72           format di1041 yymmdd10.;
+73         run;
+
+NOTE: The data set XBRL.DI1041 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74         data XBRL.mi1111;
+75           length mi1111_contextRef $20;
+76           mi1111=1500000.5; mi1111_contextRef="c1"; output;
+77           mi1111=250000; mi1111_contextRef="c2"; output;
+78         run;
+
+NOTE: The data set XBRL.MI1111 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79         data XBRL.mi1113;
+80           length mi1113_contextRef $20;
+81           mi1113=1520000.25; mi1113_contextRef="c1"; output;
+82           mi1113=251000.75; mi1113_contextRef="c2"; output;
+83         run;
+
+NOTE: The data set XBRL.MI1113 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         PROC SQL;
+86
+87         	/* ------------------------------------------------------------*/
+88         	/* Get all the distinct Scenario Ordinals to avoid Cartesians */
+89         	/* ------------------------------------------------------------*/
+90         	create table WORK.PART_A as
+91         		select DISTINCT scenario_ORDINAL from
+92         		(SELECT
+93         			*
+94         		 FROM
+95         			XBRL.typedMember)
+96         	;
+97
+98         	/* ------------------------------------------------------------*/
+99         	/* BUILD View of S.36.02 - Part A */
+100        	/* ------------------------------------------------------------*/
+101
+102        	CREATE TABLE WORK.ARG_S360204_PARTA_VW AS
+103
+104        		SELECT
+105
+106        			TM_C0010.ID AS C0010 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+107
+108        			, TM2_C0080.ID AS C0080 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+109
+110        			, TM1_C0030.ID AS C0030 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+111
+112        			, TM3_C0060.ID AS C0060 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+113
+114        			, C0020_TBL.si1380 AS C0020 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+115
+116        			, C0050_TBL.si1381 AS C0050 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+117
+118        			, C0100_TBL.ei1888 AS C0100_XBRL INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+119        			, ASST.EIOPA_CD AS C0100 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+120
+121        			, C0110_TBL.di1048 AS C0110 FORMAT=YYMMDD10. INFORMAT=YYMMDD10. LABEL = ''
+122        			, C0120_TBL.di1041 AS C0120 FORMAT=YYMMDD10. INFORMAT=YYMMDD10. LABEL = ''
+123
+124        			, C0130_TBL.ei1024 AS C0130_XBRL INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+125        			, CASE
+126        				WHEN TRIM(C0130_TBL.ei1024) = '' THEN ''
+127        				ELSE SUBSTR(C0130_TBL.ei1024,LENGTH(C0130_TBL.ei1024)-2)
+128        			  END AS C0130 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+129
+130        			 , C0140_TBL.mi1111 AS C0140 FORMAT=12.2 INFORMAT=12.2 LABEL=''
+131        			 , C0150_TBL.mi1113 AS C0150 FORMAT=12.2 INFORMAT=12.2 LABEL=''
+132
+133        			 , C0170_TBL.ei1811 AS C0170_XBRL INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+134        			 , DRVTS.EIOPA_CD AS C0170 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+135
+136        			 , C0180_TBL.si1332 AS C0180 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+137
+138        			/********************new columns *********************************************/
+139        			,  '' AS C0160 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+140        			,  '' AS C0200 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+141        			,  '' AS C0210 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+142        			,  '' AS C0220 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+143        			,  '' AS C0230 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+144        			,  '' AS C0240 INFORMAT=$100. FORMAT=$100. LENGTH=100 LABEL = ''
+145
+146        	FROM
+147        		WORK.PART_A PA
+148
+149         		INNER JOIN XBRL.scenario SC
+150         			ON SC.scenario_ORDINAL=PA.scenario_ORDINAL
+151
+152        		INNER JOIN XBRL.context CON
+153        			ON CON.context_ORDINAL=SC.context_ORDINAL
+154
+155        		/* 		C0010 - GX - ID of intragroup transaction				*/
+156        		INNER JOIN XBRL.typedMember TM_C0010
+157        			ON PA.scenario_ORDINAL = TM_C0010.scenario_ORDINAL
+158        			AND TM_C0010.typedMember_dimension = 's2c_dim:GX'
+159
+160        		/* 		C0030 - IX - Identification code of investor / buyer	*/
+161        		INNER JOIN XBRL.typedMember TM1_C0030
+162        			ON PA.scenario_ORDINAL = TM1_C0030.scenario_ORDINAL
+163        			AND TM1_C0030.typedMember_dimension = 's2c_dim:IX'
+164
+165        		/* 		C0080 - UI - ID code of the instrument*					*/
+166        		INNER JOIN XBRL.typedMember TM2_C0080
+167        			ON PA.scenario_ORDINAL = TM2_C0080.scenario_ORDINAL
+168        			AND TM2_C0080.typedMember_dimension = 's2c_dim:UI'
+169
+170        		/*		C0060 - ZS - Identification code of the issuer / seller*/
+171        		INNER JOIN XBRL.typedMember TM3_C0060
+172        			ON PA.scenario_ORDINAL = TM3_C0060.scenario_ORDINAL
+173        			AND TM3_C0060.typedMember_dimension = 's2c_dim:ZS'
+174
+175        		/************************METRICS table joins***************************/
+176        		LEFT JOIN XBRL.si1380 C0020_TBL
+177        			ON C0020_TBL.si1380_contextRef=CON.context_id
+178
+179        		LEFT JOIN XBRL.si1381 C0050_TBL
+180        			ON C0050_TBL.si1381_contextRef=CON.context_id
+181
+182        		LEFT JOIN XBRL.ei1888 C0100_TBL
+183        			ON C0100_TBL.ei1888_contextRef=CON.context_id
+184
+185        		LEFT JOIN XBRL.di1048 C0110_TBL
+186        			ON C0110_TBL.di1048_contextRef=CON.context_id
+187
+188        		LEFT JOIN XBRL.di1041 C0120_TBL
+189        			ON C0120_TBL.di1041_contextRef=CON.context_id
+190
+191        		LEFT JOIN XBRL.ei1024 C0130_TBL
+192        			ON C0130_TBL.ei1024_contextRef=CON.context_id
+193
+194        		LEFT JOIN XBRL.mi1111 C0140_TBL
+195        			ON C0140_TBL.mi1111_contextRef=CON.context_id
+196
+197        		LEFT JOIN XBRL.mi1113 C0150_TBL
+198        			ON C0150_TBL.mi1113_contextRef=CON.context_id
+199
+200        		LEFT JOIN XBRL.ei1811 C0170_TBL
+201        			ON C0170_TBL.ei1811_contextRef=CON.context_id
+202
+203        		LEFT JOIN XBRL.si1332 C0180_TBL
+204        			ON C0180_TBL.si1332_contextRef=CON.context_id
+205
+206        		/************************eiopa table joins***************************/
+207        		LEFT JOIN X_EIOPA_CD ASST
+208        			ON
+209        			TRIM(C0100_TBL.ei1888) = TRIM(ASST.XBRL_CD)
+210        			AND ASST.EFFECTIVE_TO_DATE = '31/12/9999  23:59:59'
+211        			AND ASST.EIOPA_CATEGORY = 'IGT_TRANS_TYPE_DRVTS'
+212
+213        		LEFT JOIN X_EIOPA_CD DRVTS
+214        			ON
+215        			TRIM(C0170_TBL.ei1811) = TRIM(DRVTS.XBRL_CD)
+216        			AND DRVTS.EFFECTIVE_TO_DATE = '31/12/9999  23:59:59'
+217        	;
+218
+219
+220        	DROP TABLE
+221        		WORK.PART_A
+222        	;
+223
+224        QUIT;
+NOTE: Table WORK.PART_A created, with 2 rows and 1 columns.
+NOTE: Table WORK.ARG_S360204_PARTA_VW created, with 2 rows and 23 columns.
+NOTE: Table WORK.PART_A has been dropped.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.15 seconds
+      
+

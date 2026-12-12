@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_recsummary",
+  "source_file": "02_Annual/05_S3602_IGT2/S360204_06_RecSummary.sas",
+  "source_blob_sha": "d05e5a5e6ed3841c18973116eb4ad93f1a3139a4",
+  "source_commit": "Reconciliation summary (counts and sums, SDW vs XBRL vs DIFF) with TRANSPOSE/MERGE; both views are 3-row samples in autoexec.sas. Script is the unmodified original.",
+  "notes": "0b91d1087134d5bf8569a161b6ed52bcc61ddf58"
+}

@@ -1,0 +1,135 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-ins for the XBRL library tables, the SDW_CONTEXT import and the EIOPA code table */
+5          libname XBRL "%sysfunc(pathname(work))";
+NOTE: Library XBRL assigned path=/tmp/work/r_159a46b17bcb4bbc8569b8a808fd9656/work/5ce0aa36-0684-4555-8ccd-7bbdd55b4f72.
+6          data X_EIOPA_CD;
+7            length XBRL_CD EIOPA_CD EIOPA_CATEGORY $40 EFFECTIVE_TO_DATE $24 XBRL_VERSION $10;
+8            infile datalines dlm="|" dsd;
+9            input XBRL_CD $ EIOPA_CD $ EIOPA_CATEGORY $ EFFECTIVE_TO_DATE $ XBRL_VERSION $;
+10           datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.X_EIOPA_CD has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         data XBRL.filingIndicator; length filingIndicator $20; filingIndicator="S.36.02"; run;
+
+NOTE: The data set XBRL.FILINGINDICATOR has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         data XBRL.identifier; length identifier $40; identifier="213800FF2R23ALJQOP04"; run;
+
+NOTE: The data set XBRL.IDENTIFIER has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         data XBRL.period; instant="31DEC2016"d; format instant yymmdd10.; run;
+
+NOTE: The data set XBRL.PERIOD has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+22         data SDW_CONTEXT;
+23           length F1 F2 $20;
+24           F1="CONTEXT"; F2="42795"; output;
+25           F1="OTHER"; F2="1"; output;
+26         run;
+
+NOTE: The data set WORK.SDW_CONTEXT has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         PROC SQL;
+29
+30         CREATE TABLE DATE_CONTEXT AS
+31
+32         	SELECT
+33         	  DISTINCT
+34         		'REPORT_NAME' AS CONTEXT_NAME LENGTH = 50
+35         		,CASE WHEN filingIndicator ='S.36.02' THEN 'S360204-IGT2 Derivatives GROUP'
+36         			ELSE filingIndicator END AS CONTEXT_DESC  LENGTH = 50
+37         	FROM
+38         		 XBRL.filingIndicator
+39
+40
+41         UNION ALL
+42
+43         	SELECT
+44         	  DISTINCT
+45         		'ENTITY_NAME' AS CONTEXT_NAME LENGTH = 50
+46         		,CASE WHEN identifier = '213800FF2R23ALJQOP04' THEN 'DirectLine Group plc'
+47         			ELSE identifier END AS CONTEXT_DESC  LENGTH = 50
+48         	FROM
+49         		 XBRL.identifier
+50
+51
+52         UNION ALL
+53
+54         	SELECT
+55         		'SDW_EXTRACTION' AS CONTEXT_NAME LENGTH = 25
+56         		, PUT ( (INPUT(F2,32.) - 21916) , YYMMDD10.) AS CONTEXT_DESC
+57         	FROM
+58         		SDW_CONTEXT
+59         	WHERE
+60         		UPCASE(F1)='CONTEXT'
+61
+62         UNION ALL
+63
+64         	SELECT
+65         		DISTINCT
+66         		'XBRL_EXTRACTION' LENGTH = 25
+67         		 ,PUT(instant,YYMMDD10.)
+68         	FROM
+69         		XBRL.period
+70
+71
+72         UNION ALL
+73
+74         	SELECT
+75         		DISTINCT
+76         		'TAXONOMY_VERSION' AS CONTEXT_NAME LENGTH = 25
+77         		 ,MAX(XBRL_VERSION)
+78         	FROM
+79         		X_EIOPA_CD
+80         	WHERE
+81         		XBRL_VERSION <> ''
+82
+83         ;
+84
+85
+86         QUIT;
+NOTE: Table WORK.DATE_CONTEXT created, with 5 rows and 2 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+87
+88
+89         PROC PRINT DATA=DATE_CONTEXT;
+90         RUN;
+
+NOTE: There were 5 observations read from the data set WORK.DATE_CONTEXT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
